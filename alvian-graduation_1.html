@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Alvian's Graduation Bouquet</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, #fff5f7, transparent 35%),
+        radial-gradient(circle at bottom right, #f4eefc, transparent 35%),
+        #fffdfb;
+
+    color: #3d3540;
+
+    font-family: "Times New Roman", Times, serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow-x: hidden;
+}
+
+.container {
+    width: 94%;
+    max-width: 850px;
+
+    min-height: 90vh;
+
+    padding: 50px 35px;
+
+    text-align: center;
+
+    position: relative;
+}
+
+
+/* =========================
+   INTRO
+========================= */
+
+.intro {
+    animation: fadeIn 1.5s ease;
+}
+
+.small-title {
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #9b7a86;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(40px, 8vw, 70px);
+    font-weight: normal;
+    margin: 0;
+
+    color: #4a3942;
+}
+
+.subtitle {
+    font-size: 19px;
+    font-style: italic;
+    color: #806c74;
+
+    margin-top: 15px;
+    margin-bottom: 40px;
+}
+
+
+/* =========================
+   BOUQUET
+========================= */
+
+.bouquet {
+    position: relative;
+
+    width: 100%;
+    height: 390px;
+
+    margin: auto;
+}
+
+.flower {
+    position: absolute;
+
+    font-size: 65px;
+
+    opacity: 0;
+    transform: scale(0) translateY(30px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s cubic-bezier(.17,.67,.35,1.4);
+
+    filter: drop-shadow(0 6px 5px rgba(0,0,0,.08));
+}
+
+.flower.show {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+
+/* flower positions */
+
+.f1 {
+    left: 8%;
+    bottom: 90px;
+}
+
+.f2 {
+    left: 22%;
+    bottom: 145px;
+}
+
+.f3 {
+    left: 37%;
+    bottom: 190px;
+}
+
+.f4 {
+    left: 53%;
+    bottom: 175px;
+}
+
+.f5 {
+    left: 68%;
+    bottom: 135px;
+}
+
+.f6 {
+    left: 82%;
+    bottom: 85px;
+}
+
+.f7 {
+    left: 28%;
+    bottom: 55px;
+}
+
+.f8 {
+    left: 60%;
+    bottom: 55px;
+}
+
+.f9 {
+    left: 46%;
+    bottom: 65px;
+}
+
+.f10 {
+    left: 15%;
+    bottom: 50px;
+}
+
+
+/* stems */
+
+.stem {
+    position: absolute;
+
+    font-size: 120px;
+
+    bottom: -5px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    opacity: 0;
+
+    transition: opacity 1s ease;
+}
+
+.stem.show {
+    opacity: 1;
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message {
+    min-height: 70px;
+
+    font-size: 21px;
+
+    color: #59464f;
+
+    padding: 10px 25px;
+
+    opacity: 0;
+
+    transition: opacity .8s ease;
+}
+
+.message.show {
+    opacity: 1;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+    font-family: "Times New Roman", Times, serif;
+
+    font-size: 18px;
+
+    padding: 14px 30px;
+
+    border-radius: 40px;
+
+    border: 1px solid #b89ba5;
+
+    background: #fffafa;
+
+    color: #5b424c;
+
+    cursor: pointer;
+
+    transition: all .3s ease;
+}
+
+button:hover {
+    background: #f6e9ed;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(100,70,80,.12);
+}
+
+.progress {
+    margin-top: 12px;
+
+    font-size: 14px;
+
+    color: #a28d95;
+}
+
+
+/* =========================
+   LETTER
+========================= */
+
+.letter {
+    display: none;
+
+    max-width: 700px;
+
+    margin: 20px auto;
+
+    padding: 50px 45px;
+
+    background: rgba(255,255,255,.75);
+
+    border: 1px solid #eadde1;
+
+    box-shadow:
+        0 20px 60px rgba(90,60,70,.10);
+
+    animation: letterAppear 1.5s ease;
+
+    position: relative;
+}
+
+.letter::before {
+    content: "❦";
+
+    position: absolute;
+
+    top: 15px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 28px;
+
+    color: #b895a0;
+}
+
+.letter h2 {
+    font-size: 38px;
+
+    font-weight: normal;
+
+    margin-top: 15px;
+
+    color: #4c3941;
+}
+
+.letter p {
+    font-size: 19px;
+
+    line-height: 1.8;
+
+    text-align: left;
+
+    color: #5c4d53;
+}
+
+.signature {
+    text-align: right !important;
+
+    font-style: italic;
+
+    margin-top: 35px;
+}
+
+
+/* =========================
+   FINAL
+========================= */
+
+.final-message {
+    margin-top: 40px;
+
+    font-size: 28px;
+
+    color: #624852;
+}
+
+.final-small {
+    font-size: 16px;
+
+    font-style: italic;
+
+    color: #9b858d;
+
+    margin-top: 15px;
+}
+
+
+/* =========================
+   CONFETTI
+========================= */
+
+.confetti {
+    position: fixed;
+
+    top: -30px;
+
+    font-size: 20px;
+
+    pointer-events: none;
+
+    animation: fall linear forwards;
+
+    z-index: 20;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes letterAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes fall {
+
+    to {
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 35px 15px;
+    }
+
+    .bouquet {
+        height: 330px;
+    }
+
+    .flower {
+        font-size: 45px;
+    }
+
+    .letter {
+        padding: 40px 25px;
+    }
+
+    .letter p {
+        font-size: 17px;
+    }
+
+    .letter h2 {
+        font-size: 30px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+<!-- =========================
+     INTRO
+========================= -->
+
+<div id="intro" class="intro">
+
+    <div class="small-title">
+        A little something for you
+    </div>
+
+    <h1>
+        Alvian's Graduation Bouquet
+    </h1>
+
+    <div class="subtitle">
+        Because a simple "congratulations" didn't feel enough.
+    </div>
+
+
+    <!-- =========================
+         BOUQUET
+    ========================= -->
+
+    <div class="bouquet">
+
+        <!-- Flowers -->
+
+        <div class="flower f1">🌹</div>
+
+        <div class="flower f2">🌷</div>
+
+        <div class="flower f3">🌸</div>
+
+        <div class="flower f4">🌺</div>
+
+        <div class="flower f5">🌼</div>
+
+        <div class="flower f6">🌹</div>
+
+        <div class="flower f7">🌷</div>
+
+        <div class="flower f8">🌸</div>
+
+        <div class="flower f9">🌺</div>
+
+        <div class="flower f10">🌻</div>
+
+
+        <!-- greenery -->
+
+        <div id="stem" class="stem">
+            🌿
+        </div>
+
+    </div>
+
+
+    <!-- Message -->
+
+    <div id="message" class="message">
+        Click the button to unwrap your bouquet. 🌷
+    </div>
+
+
+    <!-- Button -->
+
+    <button id="button" onclick="nextFlower()">
+        💐 Open your bouquet
+    </button>
+
+
+    <div id="progress" class="progress">
+        0 / 10 flowers
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     LETTER
+========================= -->
+
+<div id="letter" class="letter">
+
+    <div style="font-size:65px;">
+        🎓💐
+    </div>
+
+
+    <h2>
+        Congratulations, Ian!
+    </h2>
+
+
+    <p>
+        <strong>KAK IAN finally did it.</strong>
+    </p>
+
+
+    <p>
+        Congratulations on your graduation ndaa!✨
+        after all the assignments, deadlines,
+        sleepless nights, presentations,
+        revisions, and all the little things
+        that came along the way,
+        you finally made it to this moment.
+    </p>
+
+
+    <p>
+        I hope you know how proud you should be
+        of yourself. This isn't just about getting
+        a degree. It's about all the effort,
+        patience, and persistence that brought
+        you here.
+    </p>
+
+
+    <p>
+        I wish you nothing but good things
+        for the chapter that comes next.
+        May you find a career that makes you happy,
+        people who appreciate you,
+        opportunities that excite you,
+        and a life that makes you genuinely proud.
+    </p>
+
+
+    <p>
+        since i couldn't exactly hand you
+        a bouquet in person...huhuhu :(
+        <br><br>
+
+        <strong>
+        here's a little virtual one from me. 💐
+        </strong>
+    </p>
+
+
+    <p>
+        Think of every flower here as a tiny
+        reminder that someone is cheering for you,
+        celebrating you, and wishing you the best
+        for everything that comes next.
+    </p>
+
+
+    <p>
+        So once again...
+        <br><br>
+
+        <strong>
+        Congratulations on your graduation, NDAAA 🤩
+        </strong>
+    </p>
+
+
+    <p>
+        you did well.
+        you made it.
+        and now you get to start something new IAN 🌻🥹
+    </p>
+
+
+    <div class="final-message">
+
+        💐 This bouquet is for you. 💐
+
+    </div>
+
+
+    <div class="final-small">
+
+        A little substitute for the real flowers
+        i wish i could give you.
+        <br>
+
+        Hehehe. Mwah. 🤍
+
+    </div>
+
+
+    <p class="signature">
+
+        — from someone who's really happy
+        to see you graduate. 🤍
+
+    </p>
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =========================
+   FLOWERS
+========================= */
+
+const flowers =
+    document.querySelectorAll(".flower");
+
+const message =
+    document.getElementById("message");
+
+const button =
+    document.getElementById("button");
+
+const progress =
+    document.getElementById("progress");
+
+const stem =
+    document.getElementById("stem");
+
+const intro =
+    document.getElementById("intro");
+
+const letter =
+    document.getElementById("letter");
+
+
+let current = 0;
+
+
+/* =========================
+   FLOWER MESSAGES
+========================= */
+
+const messages = [
+
+    "satu tangkai mawar for all the hard work you put in. 🌹",
+
+    "satu tulip for new beginnings on your life. 🌷",
+
+    "a little blossom for all the growth you've had. 🌸",
+
+    "for every challenge you managed to get through. 🌺",
+
+    "for every small victory that brought you here. 🌼",
+
+    "for the dreams you're going to chase next. 🌹",
+
+    "for all the places you're going to see someday. 🌷",
+
+    "for all the good people you're going to meet. 🌸",
+
+    "for the happiness i hope finds you wherever you go. 🌺",
+
+    "And finally... because YOU deserve some flowers.i give youuuu bunga matahari for THE LAST FLOWERS 🌻"
+
+];
+
+
+/* =========================
+   NEXT FLOWER
+========================= */
+
+function nextFlower() {
+
+
+    if (current < flowers.length) {
+
+
+        flowers[current]
+            .classList
+            .add("show");
+
+
+        message.textContent =
+            messages[current];
+
+
+        message.classList.add("show");
+
+
+        current++;
+
+
+        progress.textContent =
+            current +
+            " / " +
+            flowers.length +
+            " flowers";
+
+
+        if (current === 1) {
+
+            stem.classList.add("show");
+
+        }
+
+
+        if (current === flowers.length) {
+
+            button.textContent =
+                "🎓 Read your message";
+
+        }
+
+
+        return;
+
+    }
+
+
+    showLetter();
+
+}
+
+
+/* =========================
+   SHOW LETTER
+========================= */
+
+function showLetter() {
+
+
+    intro.style.display =
+        "none";
+
+
+    letter.style.display =
+        "block";
+
+
+    createConfetti();
+
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+/* =========================
+   CONFETTI
+========================= */
+
+function createConfetti() {
+
+
+    const symbols = [
+
+        "🌸",
+        "🌷",
+        "🌹",
+        "✨",
+        "🎓",
+        "💐",
+        "🤍"
+
+    ];
+
+
+    for (let i = 0; i < 70; i++) {
+
+
+        const confetti =
+            document.createElement("div");
+
+
+        confetti.className =
+            "confetti";
+
+
+        confetti.textContent =
+            symbols[
+                Math.floor(
+                    Math.random() *
+                    symbols.length
+                )
+            ];
+
+
+        confetti.style.left =
+            Math.random() * 100 + "vw";
+
+
+        confetti.style.animationDuration =
+            (3 + Math.random() * 5) + "s";
+
+
+        confetti.style.fontSize =
+            (12 + Math.random() * 18) + "px";
+
+
+        document.body.appendChild(
+            confetti
+        );
+
+
+        setTimeout(() => {
+
+            confetti.remove();
+
+        }, 8000);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
